@@ -2,12 +2,14 @@
   {
     "name": "wildfly",
     "scm": "https://github.com/wildfly/wildfly.git",
-    "branch": "main"
+    "branch": "main",
+    "jira": "WFLY"
   },
   {
     "name": "wildfly-core",
     "scm": "https://github.com/wildfly/wildfly-core.git",
-    "branch": "main"
+    "branch": "main",
+    "jira": "WFCORE"
   },
   {
     "name": "wildfly-clustering",
@@ -17,6 +19,7 @@
   {
     "name": "mod_cluster",
     "scm": "https://github.com/modcluster/mod_cluster.git",
-    "branch": "main"
+    "branch": "main",
+    "jira": "MODCLUSTER"
   }
 ]

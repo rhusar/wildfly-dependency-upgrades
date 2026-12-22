@@ -29,6 +29,7 @@ import org.jboss.set.mavendependencyupdater.projectparser.PmeDependencyCollector
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.ZoneOffset;
@@ -39,8 +40,11 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 /**
  * Generates dependency upgrade reports for the projects listed in config-projects.json into target/site.
@@ -50,9 +54,10 @@ import java.util.Set;
 public class Report {
 
     /**
-     * A project to report on; {@code branch} is optional and defaults to the repository's default branch.
+     * A project to report on; {@code branch} is optional and defaults to the repository's default branch, {@code jira} is
+     * the optional key of the Jira project to create component upgrade issues in.
      */
-    public record Project(String name, String scm, String branch) {
+    public record Project(String name, String scm, String branch, String jira) {
         /**
          * Web URL of the repository derived from the SCM URL, e.g. {@code git@github.com:wildfly/wildfly.git} becomes
          * {@code https://github.com/wildfly/wildfly}.
@@ -79,7 +84,32 @@ public class Report {
     public record Upgrade(String version, Repository repository) {
     }
 
-    public record Component(String gav, Upgrade micro, Upgrade minor, Upgrade latest) {
+    /**
+     * Where the version of a component is defined; {@code property} is {@code null} if the version is a literal.
+     */
+    public record Location(String pom, String property) {
+    }
+
+    /**
+     * An upgradable component; {@code location} is {@code null} if the upgrade cannot be scripted.
+     */
+    public record Component(String group, String artifact, String version, Location location, Upgrade micro, Upgrade minor, Upgrade latest) {
+        public String gav() {
+            return group + ":" + artifact + ":" + version;
+        }
+
+        /**
+         * Whether the upgrade script can be offered. The values end up in a shell script and versions come from remote
+         * repository metadata, so anything but plain identifiers is refused.
+         */
+        public boolean scriptable(Upgrade upgrade) {
+            return location != null
+                    && Stream.of(group, artifact, version, upgrade.version(), location.pom(), Objects.requireNonNullElse(location.property(), "-"))
+                    .allMatch(value -> SAFE.matcher(value).matches());
+        }
+    }
+
+    record LocatedUpgrade(ArtifactResult<ComponentUpgrade> upgrade, LocatedDependency dependency) {
     }
 
     public record ProjectReport(Project project, String branch, String commit,List<Repository> repositories, List<Component> components) {
@@ -90,6 +120,9 @@ public class Report {
 
     // Repository badge colors, assigned in the order repositories are configured
     static final List<String> COLORS = List.of("#a8df65", "#edf492", "#efb960", "#ee91bc");
+
+    // Values which can be used in the upgrade script
+    static final Pattern SAFE = Pattern.compile("[A-Za-z0-9._+/-]+");
 
     static final Path TARGET = Path.of("target");
     static final Path SITE = TARGET.resolve("site");
@@ -147,10 +180,14 @@ public class Report {
                 .toList();
 
         List<Component> components = aggregate(pom, upgrades).stream()
-                .map(upgrade -> new Component(upgrade.getArtifactRef().getGroupId() + ":" + upgrade.getArtifactRef().getArtifactId() + ":" + upgrade.getArtifactRef().getVersionString(),
-                        toUpgrade(upgrade.getLatestConfigured(), repositories),
-                        toUpgrade(upgrade.getLatestMinor(), repositories),
-                        toUpgrade(upgrade.getVeryLatest(), repositories)))
+                .map(located -> {
+                    ArtifactResult<ComponentUpgrade> upgrade = located.upgrade();
+                    return new Component(upgrade.getArtifactRef().getGroupId(), upgrade.getArtifactRef().getArtifactId(), upgrade.getArtifactRef().getVersionString(),
+                            toLocation(located.dependency(), checkout),
+                            toUpgrade(upgrade.getLatestConfigured(), repositories),
+                            toUpgrade(upgrade.getLatestMinor(), repositories),
+                            toUpgrade(upgrade.getVeryLatest(), repositories));
+                })
                 .toList();
 
         return new ProjectReport(project, branch, commit, repositories, components);
@@ -162,9 +199,9 @@ public class Report {
      * property is {@code null}.
      * https://github.com/jboss-set/maven-dependency-updater/issues/21
      */
-    static List<ArtifactResult<ComponentUpgrade>> aggregate(File rootPom, List<ArtifactResult<ComponentUpgrade>> upgrades) throws Exception {
+    static List<LocatedUpgrade> aggregate(File rootPom, List<ArtifactResult<ComponentUpgrade>> upgrades) throws Exception {
         Set<LocatedProperty> modifiedProperties = new HashSet<>();
-        List<ArtifactResult<ComponentUpgrade>> aggregated = new ArrayList<>();
+        List<LocatedUpgrade> aggregated = new ArrayList<>();
         for (ArtifactResult<ComponentUpgrade> upgrade : upgrades) {
             ComponentUpgrade any = upgrade.getAny().orElseThrow();
             Optional<LocatedDependency> located = (any.getProject() != null)
@@ -173,11 +210,22 @@ public class Report {
             if (located.isPresent()) {
                 LocatedProperty property = located.get().getLocatedProperty();
                 if (property == null || modifiedProperties.add(property)) {
-                    aggregated.add(upgrade);
+                    aggregated.add(new LocatedUpgrade(upgrade, located.get()));
                 }
             }
         }
         return aggregated;
+    }
+
+    static Location toLocation(LocatedDependency dependency, Path checkout) {
+        LocatedProperty property = dependency.getLocatedProperty();
+        URI pom = (property != null) ? property.getPom() : dependency.getPom();
+        if (pom == null) {
+            return null;
+        }
+        Path root = checkout.toAbsolutePath().normalize();
+        Path path = (pom.isAbsolute() ? Path.of(pom) : root.resolve(pom.getPath())).normalize();
+        return path.startsWith(root) ? new Location(root.relativize(path).toString(), (property != null) ? property.getName() : null) : null;
     }
 
     static Upgrade toUpgrade(Optional<ComponentUpgrade> upgrade, List<Repository> repositories) {

@@ -9,10 +9,11 @@
   <li><span class="badge" style="background-color: {repository.color};">{repository.name}</span> {repository.url}</li>
 {/for}
 </ul>
+<p>The <em>Copy upgrade script</em> buttons copy a shell command to paste in a local checkout of the project. It {#if report.project.jira}creates a {report.project.jira} Jira issue (using the credentials in <code>~/.jira</code>), {/if}creates a branch, commits the version change in the POM, pushes the branch to your fork (the <code>origin</code> remote) and opens the pull request form.</p>
 <table>
   <caption>Possible Component Upgrades</caption>
   <thead>
-    <tr><th>GAV</th><th>New Version</th><th>Repository</th></tr>
+    <tr><th>GAV</th><th>New Version</th><th>Repository</th><th></th></tr>
   </thead>
 {#for component in report.components}
   <tbody>
@@ -21,7 +22,9 @@
       {#if component.micro}
       <td>{component.micro.version}</td>
       <td><span class="badge" style="background-color: {component.micro.repository.color};">{component.micro.repository.name}</span></td>
+      <td>{#include upgrade-script-button upgrade=component.micro /}</td>
       {#else}
+      <td></td>
       <td></td>
       <td></td>
       {/if}
@@ -31,6 +34,7 @@
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>{component.minor.version}</td>
       <td><span class="badge" style="background-color: {component.minor.repository.color};">{component.minor.repository.name}</span></td>
+      <td>{#include upgrade-script-button upgrade=component.minor /}</td>
     </tr>
     {/if}
     {#if component.latest}
@@ -38,10 +42,121 @@
       <td class="gav sub">&#8627; Very latest</td>
       <td>{component.latest.version}</td>
       <td><span class="badge" style="background-color: {component.latest.repository.color};">{component.latest.repository.name}</span></td>
+      <td>{#include upgrade-script-button upgrade=component.latest /}</td>
     </tr>
     {/if}
   </tbody>
 {/for}
-  <tr><td colspan="3">{report.components.size} items</td></tr>
+  <tr><td colspan="4">{report.components.size} items</td></tr>
 </table>
+<script type="text/plain" id="upgrade-script" data-jira="{report.project.jira ?: ''}" data-scm="{report.project.scm}" data-branch="{report.branch}">
+{|
+# Stop at the first failing command; failures of "$(...)" are only detected in assignments, so do not use it in arguments
+set -euo pipefail
+trap 'echo "ERROR: Stopped, command failed: $BASH_COMMAND" >&2' ERR
+fail() { echo "ERROR: $*" >&2; exit 1; }
+escape() { printf '%s' "$1" | sed 's/[.+]/\\&/g'; }
+
+root="$(git rev-parse --show-toplevel 2>/dev/null)" || fail "$PWD is not a git checkout, run this from a checkout of $SCM"
+cd "$root"
+repository="${SCM#https://github.com/}"
+repository="${repository%.git}"
+git remote -v | grep -E "[:/]$repository(\.git)? " >/dev/null || fail "$PWD is not a checkout of $repository"
+changes="$(git status --porcelain --untracked-files=no)"
+[ -z "$changes" ] || fail "$PWD has uncommitted changes"
+fork="$(git remote get-url --push origin | sed -nE 's/.*github\.com[:\/]+([^\/]+\/[^\/]+)$/\1/p' | sed 's/\.git$//')"
+[ -n "$fork" ] && [ "$fork" != "$repository" ] || fail "The origin remote must be your GitHub fork of $repository"
+
+if [ -n "$PROPERTY" ]; then
+  tag="$(escape "$PROPERTY")"
+  range=""
+else
+  # Literal version: only touch the version which follows the artifactId within the same element
+  tag="version"
+  range="/<artifactId>$(escape "$ARTIFACT")<\/artifactId>/,/<\/(version|dependency|plugin|extension|parent)>/"
+fi
+expression="${range}s/(<$tag>[[:space:]]*)$(escape "$OLD")([[:space:]]*<\/$tag>)/\1$NEW\2/"
+
+# Check that the replacement applies to the current branch before creating anything
+git fetch --quiet "$SCM" "$BRANCH"
+base="$(git rev-parse FETCH_HEAD)"
+before="$(git show "$base:$POM")"
+after="$(printf '%s\n' "$before" | sed -E "$expression")"
+[ "$before" != "$after" ] || fail "$GROUP:$ARTIFACT $OLD not found in $POM, it might have been upgraded already"
+
+summary="Upgrade $GROUP:$ARTIFACT from $OLD to $NEW"
+
+# Set JIRA_KEY to use an existing issue
+jira="${JIRA_URL:-https://redhat.atlassian.net}"
+key="${JIRA_KEY:-}"
+if [ -n "$JIRA_PROJECT" ] && [ -z "$key" ]; then
+  [ -f "$HOME/.jira" ] || fail "$HOME/.jira with username= and token= lines is required"
+  property() { sed -nE "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\\1/p" "$HOME/.jira"; }
+  username="$(property username)"
+  token="$(property token)"
+  [ -n "$username" ] && [ -n "$token" ] || fail "username= or token= is missing in $HOME/.jira"
+  # Credentials are passed on stdin to keep them out of the process list
+  request() { printf 'user = "%s:%s"\n' "$username" "$token" | curl --config - --silent --show-error --fail-with-body "$@"; }
+  # The reporter defaults to the authenticated user, but the assignee has to be set
+  response="$(request "$jira/rest/api/2/myself")" || fail "Looking up Jira user failed: $response"
+  account="$(printf '%s' "$response" | sed -nE 's/.*"accountId" *: *"([^"]+)".*/\1/p')"
+  [ -n "$account" ] || fail "Unexpected Jira response: $response"
+  payload="$(printf '{"fields":{"project":{"key":"%s"},"issuetype":{"name":"Component Upgrade"},"summary":"%s","assignee":{"id":"%s"}}}' "$JIRA_PROJECT" "$summary" "$account")"
+  response="$(request --header 'Content-Type: application/json' --data "$payload" "$jira/rest/api/2/issue")" || fail "Creating Jira issue failed: $response"
+  key="$(printf '%s' "$response" | sed -nE 's/.*"key" *: *"([A-Z][A-Z0-9_]*-[0-9]+)".*/\1/p')"
+  [ -n "$key" ] || fail "Unexpected Jira response: $response"
+  echo "Created $jira/browse/$key"
+fi
+
+title="${key:+$key }$summary"
+branch="${key:+${key}_}upgrade-$(printf '%s' "$ARTIFACT" | tr '._' '--')"
+git checkout --quiet --no-track -b "$branch" "$base"
+sed -i.orig -E "$expression" "$POM"
+rm "$POM.orig"
+git commit --quiet --signoff --message "$title" \
+  --message "Generated-by: Upgrade script from https://rhusar.github.io/wildfly-dependency-upgrades/" -- "$POM"
+git --no-pager show
+git push --quiet --set-upstream origin "$branch"
+echo "Pushed branch $branch to $fork"
+
+# Open the prefilled pull request form, the pull request is only created once submitted there
+# The title is passed explicitly as GitHub trims long commit subjects
+encoded="$(printf '%s' "$title" | sed -e 's/+/%2B/g' -e 's/ /%20/g')"
+url="https://github.com/$repository/compare/$BRANCH...${fork%%/*}:${fork#*/}:$branch?expand=1&title=$encoded${key:+&body=Resolves%0A$jira/browse/$key}"
+echo "Open a pull request: $url"
+opener="$(command -v open || command -v xdg-open || true)"
+[ -z "$opener" ] || "$opener" "$url" </dev/null || true
+|}
+</script>
+<script>
+{|
+document.addEventListener("click", async event => {
+  const button = event.target.closest("button.upgrade-script");
+  if (!button) return;
+  const script = document.getElementById("upgrade-script");
+  const variables = {
+    JIRA_PROJECT: script.dataset.jira,
+    SCM: script.dataset.scm,
+    BRANCH: script.dataset.branch,
+    GROUP: button.dataset.group,
+    ARTIFACT: button.dataset.artifact,
+    POM: button.dataset.pom,
+    PROPERTY: button.dataset.property,
+    OLD: button.dataset.old,
+    NEW: button.dataset.new
+  };
+  const assignments = Object.entries(variables).map(([name, value]) => `${name}='${value}'`).join(" ");
+  const label = button.textContent;
+  button.disabled = true;
+  try {
+    await navigator.clipboard.writeText(`${assignments} bash <<'UPGRADE'\n${script.textContent.trim()}\nUPGRADE\n`);
+    button.textContent = "Copied!";
+  } catch (e) {
+    console.error(e);
+    button.textContent = "Copy failed";
+  }
+  setTimeout(() => { button.textContent = label; button.disabled = false; }, 1500);
+});
+|}
+</script>
 {/include}
