@@ -17,6 +17,7 @@
   ul.repositories { list-style-type: circle; }
   ul.repositories li { margin: 7px 0; }
   .badge { border-radius: 5px; padding: 3px; }
+  button.upgrade-script { font-size: 8pt; white-space: nowrap; cursor: pointer; }
   .muted, .muted a { color: #999; }
   .icon { width: 1em; height: 1em; vertical-align: -0.125em; fill: currentColor; }
 </style>
@@ -25,20 +26,22 @@
 
 <p><a href="index.html">&larr; All reports</a></p>
 <h2>wildfly (main) Component Upgrade Report</h2>
-<p><a href="https://github.com/wildfly/wildfly">https://github.com/wildfly/wildfly</a> <a href="https://github.com/wildfly/wildfly/tree/main"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg> main</a> @<a href="https://github.com/wildfly/wildfly/commit/94245bf6a0eb9e3ee96fd1002d472f369e925fb2"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg> <code>94245bf6a0eb</code></a></p>
+<p><a href="https://github.com/wildfly/wildfly">https://github.com/wildfly/wildfly</a> <a href="https://github.com/wildfly/wildfly/tree/main"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg> main</a> @<a href="https://github.com/wildfly/wildfly/commit/59c19505772f4e9e1f62b6ec3f5679b7a039ff1c"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg> <code>59c19505772f</code></a></p>
 <p>Following repositories were searched:</p>
 <ul class="repositories">
   <li><span class="badge" style="background-color: #a8df65;">Central</span> https://repo1.maven.org/maven2/</li>
   <li><span class="badge" style="background-color: #edf492;">JBossReleases</span> https://repository.jboss.org/nexus/content/repositories/releases/</li>
 </ul>
+<p>The <em>Copy upgrade script</em> buttons copy a shell command to paste in a local checkout of the project. It creates a WFLY Jira issue (using the credentials in <code>~/.jira</code>), creates a branch, commits the version change in the POM, pushes the branch to your fork (the <code>origin</code> remote) and opens the pull request form.</p>
 <table>
   <caption>Possible Component Upgrades</caption>
   <thead>
-    <tr><th>GAV</th><th>New Version</th><th>Repository</th></tr>
+    <tr><th>GAV</th><th>New Version</th><th>Repository</th><th></th></tr>
   </thead>
   <tbody>
     <tr>
       <td class="gav">at.yawk.lz4:lz4-java:1.11.4</td>
+      <td></td>
       <td></td>
       <td></td>
     </tr>
@@ -46,6 +49,8 @@
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.16.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="at.yawk.lz4" data-artifact="lz4-java" data-pom="pom.xml" data-property="version.at.yawk.lz4.lz4-java" data-old="1.11.4" data-new="1.16.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -53,11 +58,14 @@
       <td class="gav">com.beust:jcommander:1.78</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.82</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.beust" data-artifact="jcommander" data-pom="pom.xml" data-property="version.com.beust" data-old="1.78" data-new="1.82">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -65,11 +73,14 @@
       <td class="gav">com.carrotsearch:hppc:0.10.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>0.13.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.carrotsearch" data-artifact="hppc" data-pom="pom.xml" data-property="version.com.carrotsearch.hppc" data-old="0.10.0" data-new="0.13.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -77,11 +88,14 @@
       <td class="gav">com.fasterxml.jackson:jackson-bom:2.21.10</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.23.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.fasterxml.jackson" data-artifact="jackson-bom" data-pom="pom.xml" data-property="version.com.fasterxml.jackson" data-old="2.21.10" data-new="2.23.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -89,11 +103,14 @@
       <td class="gav">com.fasterxml.woodstox:woodstox-core:7.0.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>7.3.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.fasterxml.woodstox" data-artifact="woodstox-core" data-pom="pom.xml" data-property="version.org.codehaus.woodstox.woodstox-core" data-old="7.0.0" data-new="7.3.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -101,11 +118,14 @@
       <td class="gav">com.fasterxml:classmate:1.5.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.8.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.fasterxml" data-artifact="classmate" data-pom="boms/legacy-ee/pom.xml" data-property="version.com.fasterxml.classmate" data-old="1.5.1" data-new="1.8.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -113,11 +133,15 @@
       <td class="gav">com.fasterxml:classmate:1.7.1</td>
       <td>1.7.3</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.fasterxml" data-artifact="classmate" data-pom="boms/standard-preview-ee/pom.xml" data-property="version.com.fasterxml.classmate" data-old="1.7.1" data-new="1.7.3">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.8.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.fasterxml" data-artifact="classmate" data-pom="boms/standard-preview-ee/pom.xml" data-property="version.com.fasterxml.classmate" data-old="1.7.1" data-new="1.8.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -125,11 +149,14 @@
       <td class="gav">com.github.ben-manes.caffeine:caffeine:3.2.4</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>3.3.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.github.ben-manes.caffeine" data-artifact="caffeine" data-pom="pom.xml" data-property="version.com.github.ben-manes.caffeine" data-old="3.2.4" data-new="3.3.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -137,6 +164,8 @@
       <td class="gav">com.github.luben:zstd-jni:1.6.0-2</td>
       <td>1.6.0-3</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.github.luben" data-artifact="zstd-jni" data-pom="pom.xml" data-property="version.com.github.luben.zstd-jni" data-old="1.6.0-2" data-new="1.6.0-3">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -144,11 +173,14 @@
       <td class="gav">com.google.api.grpc:proto-google-common-protos:2.0.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.85.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.google.api.grpc" data-artifact="proto-google-common-protos" data-pom="pom.xml" data-property="version.com.google.api.grpc" data-old="2.0.1" data-new="2.85.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -156,11 +188,14 @@
       <td class="gav">com.google.code.gson:gson:2.14.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.15.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.google.code.gson" data-artifact="gson" data-pom="pom.xml" data-property="version.com.google.code.gson" data-old="2.14.0" data-new="2.15.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -168,11 +203,14 @@
       <td class="gav">com.google.guava:guava:33.7.2-jre</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>33.8.0-jre</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.google.guava" data-artifact="guava" data-pom="pom.xml" data-property="version.com.google.guava" data-old="33.7.2-jre" data-new="33.8.0-jre">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -180,11 +218,14 @@
       <td class="gav">com.google.protobuf:protobuf-java-util:4.36.2</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>4.37.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.google.protobuf" data-artifact="protobuf-java-util" data-pom="pom.xml" data-property="version.com.google.protobuf" data-old="4.36.2" data-new="4.37.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -192,11 +233,14 @@
       <td class="gav">com.googlecode.plist:dd-plist:1.30</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.32.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.googlecode.plist" data-artifact="dd-plist" data-pom="pom.xml" data-property="version.com.googlecode.plist.dd-plist" data-old="1.30" data-new="1.32.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -204,11 +248,14 @@
       <td class="gav">com.h2database:h2:2.2.224</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.6.260</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.h2database" data-artifact="h2" data-pom="boms/legacy-ee/pom.xml" data-property="version.com.h2database" data-old="2.2.224" data-new="2.6.260">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -216,11 +263,14 @@
       <td class="gav">com.h2database:h2:2.4.240</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.6.260</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.h2database" data-artifact="h2" data-pom="boms/standard-preview-ee/pom.xml" data-property="version.com.h2database" data-old="2.4.240" data-new="2.6.260">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -228,11 +278,14 @@
       <td class="gav">com.nimbusds:nimbus-jose-jwt:10.3.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>10.11.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.nimbusds" data-artifact="nimbus-jose-jwt" data-pom="pom.xml" data-property="version.com.nimbus.jose-jwt" data-old="10.3.1" data-new="10.11.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -240,11 +293,14 @@
       <td class="gav">com.squareup.okhttp3:mockwebserver:4.12.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>5.5.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.squareup.okhttp3" data-artifact="mockwebserver" data-pom="testsuite/integration/elytron/pom.xml" data-property="version.com.squareup.okhttp3.mockwebserver" data-old="4.12.1" data-new="5.5.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -252,11 +308,15 @@
       <td class="gav">com.sun.istack:istack-commons-runtime:4.1.2</td>
       <td>4.1.3</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.sun.istack" data-artifact="istack-commons-runtime" data-pom="pom.xml" data-property="version.com.sun.istack" data-old="4.1.2" data-new="4.1.3">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>4.2.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.sun.istack" data-artifact="istack-commons-runtime" data-pom="pom.xml" data-property="version.com.sun.istack" data-old="4.1.2" data-new="4.2.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -264,6 +324,8 @@
       <td class="gav">com.sun.xml.bind.external:relaxng-datatype:4.0.8</td>
       <td>4.0.10</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.sun.xml.bind.external" data-artifact="relaxng-datatype" data-pom="pom.xml" data-property="version.org.glassfish.jaxb" data-old="4.0.8" data-new="4.0.10">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -271,6 +333,8 @@
       <td class="gav">com.sun.xml.fastinfoset:FastInfoset:2.1.1</td>
       <td>2.1.2</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="com.sun.xml.fastinfoset" data-artifact="FastInfoset" data-pom="pom.xml" data-property="version.com.sun.xml.fastinfoset" data-old="2.1.1" data-new="2.1.2">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -278,11 +342,14 @@
       <td class="gav">commons-collections:commons-collections:3.2.2</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>20040616</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="commons-collections" data-artifact="commons-collections" data-pom="pom.xml" data-property="version.commons-collections" data-old="3.2.2" data-new="20040616">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -290,16 +357,21 @@
       <td class="gav">io.agroal:agroal-api:2.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.8.2</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.agroal" data-artifact="agroal-api" data-pom="pom.xml" data-property="version.io.agroal" data-old="2.0" data-new="2.8.2">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>3.3</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.agroal" data-artifact="agroal-api" data-pom="pom.xml" data-property="version.io.agroal" data-old="2.0" data-new="3.3">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -307,11 +379,14 @@
       <td class="gav">io.github.jopenlibs:vault-java-driver:6.2.3</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>7.0.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.github.jopenlibs" data-artifact="vault-java-driver" data-pom="pom.xml" data-property="version.io.github.jopenlibs.vault-java-driver" data-old="6.2.3" data-new="7.0.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -319,11 +394,14 @@
       <td class="gav">io.github.resilience4j:resilience4j-core:2.3.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.4.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.github.resilience4j" data-artifact="resilience4j-core" data-pom="pom.xml" data-property="version.io.github.resilience4j" data-old="2.3.0" data-new="2.4.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -331,11 +409,14 @@
       <td class="gav">io.grpc:grpc-api:1.70.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.86.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.grpc" data-artifact="grpc-api" data-pom="pom.xml" data-property="version.io.grpc" data-old="1.70.0" data-new="1.86.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -343,11 +424,15 @@
       <td class="gav">io.micrometer:micrometer-commons:1.17.3</td>
       <td>1.17.4</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.micrometer" data-artifact="micrometer-commons" data-pom="pom.xml" data-property="version.io.micrometer" data-old="1.17.3" data-new="1.17.4">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.18.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.micrometer" data-artifact="micrometer-commons" data-pom="pom.xml" data-property="version.io.micrometer" data-old="1.17.3" data-new="1.18.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -355,11 +440,15 @@
       <td class="gav">io.netty:netty-all:4.0.19.Final</td>
       <td>4.0.56.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.netty" data-artifact="netty-all" data-pom="testsuite/integration/hornetq-client/pom.xml" data-property="test.legacy.version.io.netty" data-old="4.0.19.Final" data-new="4.0.56.Final">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>4.2.22.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.netty" data-artifact="netty-all" data-pom="testsuite/integration/hornetq-client/pom.xml" data-property="test.legacy.version.io.netty" data-old="4.0.19.Final" data-new="4.2.22.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -367,11 +456,14 @@
       <td class="gav">io.netty:netty-bom:4.1.142.Final</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>4.2.22.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.netty" data-artifact="netty-bom" data-pom="pom.xml" data-property="version.io.netty" data-old="4.1.142.Final" data-new="4.2.22.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -379,11 +471,14 @@
       <td class="gav">io.opentelemetry.instrumentation:opentelemetry-instrumentation-annotations:2.31.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.34.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.opentelemetry.instrumentation" data-artifact="opentelemetry-instrumentation-annotations" data-pom="pom.xml" data-property="version.io.opentelemetry.instrumentation" data-old="2.31.1" data-new="2.34.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -391,11 +486,14 @@
       <td class="gav">io.opentelemetry.semconv:opentelemetry-semconv:1.44.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.45.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.opentelemetry.semconv" data-artifact="opentelemetry-semconv" data-pom="pom.xml" data-property="version.io.opentelemetry.opentelemetry-semconv" data-old="1.44.0" data-new="1.45.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -403,11 +501,14 @@
       <td class="gav">io.opentelemetry:opentelemetry-api:1.67.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.69.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.opentelemetry" data-artifact="opentelemetry-api" data-pom="pom.xml" data-property="version.io.opentelemetry.opentelemetry" data-old="1.67.0" data-new="1.69.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -415,11 +516,14 @@
       <td class="gav">io.prometheus:prometheus-metrics-config:1.7.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.10.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.prometheus" data-artifact="prometheus-metrics-config" data-pom="pom.xml" data-property="version.io.prometheus" data-old="1.7.0" data-new="1.10.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -427,11 +531,14 @@
       <td class="gav">io.rest-assured:rest-assured:5.5.7</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>7.0.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.rest-assured" data-artifact="rest-assured" data-pom="pom.xml" data-property="version.io.rest-assured" data-old="5.5.7" data-new="7.0.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -439,11 +546,14 @@
       <td class="gav">io.smallrye.config:smallrye-config-common:4.2.2</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>4.3.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.smallrye.config" data-artifact="smallrye-config-common" data-pom="pom.xml" data-property="version.io.smallrye.smallrye-config" data-old="4.2.2" data-new="4.3.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -451,11 +561,14 @@
       <td class="gav">io.smallrye.reactive:mutiny-reactive-streams-operators:3.1.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>3.3.2</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.smallrye.reactive" data-artifact="mutiny-reactive-streams-operators" data-pom="pom.xml" data-property="version.io.smallrye.smallrye-mutiny" data-old="3.1.1" data-new="3.3.2">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -463,11 +576,14 @@
       <td class="gav">io.smallrye.reactive:mutiny-zero-flow-adapters:1.1.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.3.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.smallrye.reactive" data-artifact="mutiny-zero-flow-adapters" data-pom="pom.xml" data-property="version.io.smallrye.smallrye-mutiny-zero" data-old="1.1.1" data-new="1.3.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -475,11 +591,14 @@
       <td class="gav">io.smallrye.reactive:smallrye-mutiny-vertx-amqp-client:3.23.2</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>4.1.2</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.smallrye.reactive" data-artifact="smallrye-mutiny-vertx-amqp-client" data-pom="pom.xml" data-property="version.io.smallrye.smallrye-mutiny-vertx" data-old="3.23.2" data-new="4.1.2">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -487,11 +606,14 @@
       <td class="gav">io.smallrye.reactive:smallrye-reactive-messaging-amqp:4.37.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>5.0.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.smallrye.reactive" data-artifact="smallrye-reactive-messaging-amqp" data-pom="pom.xml" data-property="version.io.smallrye.smallrye-reactive-messaging" data-old="4.37.1" data-new="5.0.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -499,11 +621,14 @@
       <td class="gav">io.smallrye.stork:stork-api:2.7.11</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>3.0.4</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.smallrye.stork" data-artifact="stork-api" data-pom="pom.xml" data-property="version.io.smallrye.smallrye-stork" data-old="2.7.11" data-new="3.0.4">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -511,11 +636,14 @@
       <td class="gav">io.smallrye:smallrye-fault-tolerance-api:6.11.5</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>7.1.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.smallrye" data-artifact="smallrye-fault-tolerance-api" data-pom="pom.xml" data-property="version.io.smallrye.smallrye-fault-tolerance" data-old="6.11.5" data-new="7.1.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -523,11 +651,14 @@
       <td class="gav">io.undertow.ee:undertow-servlet:1.0.3.Final</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>2.0.3.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.undertow.ee" data-artifact="undertow-servlet" data-pom="boms/legacy-ee/pom.xml" data-property="version.io.undertow.ee" data-old="1.0.3.Final" data-new="2.0.3.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -535,11 +666,14 @@
       <td class="gav">io.undertow.jastow:jastow:2.2.10.Final</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.3.1.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.undertow.jastow" data-artifact="jastow" data-pom="boms/legacy-ee/pom.xml" data-property="version.io.undertow.jastow" data-old="2.2.10.Final" data-new="2.3.1.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -547,11 +681,15 @@
       <td class="gav">io.vertx:vertx-amqp-client:4.5.37</td>
       <td>4.5.38</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.vertx" data-artifact="vertx-amqp-client" data-pom="pom.xml" data-property="version.io.vertx.vertx" data-old="4.5.37" data-new="4.5.38">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>5.2.5</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="io.vertx" data-artifact="vertx-amqp-client" data-pom="pom.xml" data-property="version.io.vertx.vertx" data-old="4.5.37" data-new="5.2.5">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -559,11 +697,14 @@
       <td class="gav">jakarta.annotation:jakarta.annotation-api:2.1.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>3.0.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.annotation" data-artifact="jakarta.annotation-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.annotation.jakarta-annotation-api" data-old="2.1.1" data-new="3.0.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -571,11 +712,14 @@
       <td class="gav">jakarta.authentication:jakarta.authentication-api:3.0.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>3.1.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.authentication" data-artifact="jakarta.authentication-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.authentication.jakarta-authentication-api" data-old="3.0.0" data-new="3.1.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -583,11 +727,14 @@
       <td class="gav">jakarta.authorization:jakarta.authorization-api:2.1.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>3.0.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.authorization" data-artifact="jakarta.authorization-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.authorization.jakarta-authorization-api" data-old="2.1.0" data-new="3.0.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -595,11 +742,14 @@
       <td class="gav">jakarta.enterprise.concurrent:jakarta.enterprise.concurrent-api:3.0.4</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>3.1.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.enterprise.concurrent" data-artifact="jakarta.enterprise.concurrent-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.enterprise.concurrent.jakarta-enterprise.concurrent-api" data-old="3.0.4" data-new="3.1.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -607,11 +757,14 @@
       <td class="gav">jakarta.enterprise:jakarta.enterprise.cdi-api:2.0.2</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>5.0.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.enterprise" data-artifact="jakarta.enterprise.cdi-api" data-pom="testsuite/integration/hornetq-client/pom.xml" data-property="test.legacy.version.jakarta.enterprise" data-old="2.0.2" data-new="5.0.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -619,16 +772,21 @@
       <td class="gav">jakarta.enterprise:jakarta.enterprise.cdi-api:4.0.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>4.1.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.enterprise" data-artifact="jakarta.enterprise.cdi-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.enterprise" data-old="4.0.1" data-new="4.1.0">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>5.0.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.enterprise" data-artifact="jakarta.enterprise.cdi-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.enterprise" data-old="4.0.1" data-new="5.0.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -636,11 +794,14 @@
       <td class="gav">jakarta.enterprise:jakarta.enterprise.cdi-api:4.1.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>5.0.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.enterprise" data-artifact="jakarta.enterprise.cdi-api" data-pom="boms/standard-ee/pom.xml" data-property="version.jakarta.enterprise" data-old="4.1.0" data-new="5.0.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -648,11 +809,14 @@
       <td class="gav">jakarta.faces:jakarta.faces-api:4.0.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>4.1.2</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.faces" data-artifact="jakarta.faces-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.faces.jakarta-faces-api" data-old="4.0.1" data-new="4.1.2">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -660,11 +824,14 @@
       <td class="gav">jakarta.inject:jakarta.inject-api:1.0.5</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>2.0.1.MR</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.inject" data-artifact="jakarta.inject-api" data-pom="testsuite/integration/hornetq-client/pom.xml" data-property="test.legacy.version.jakarta.inject.jakarta.inject-api" data-old="1.0.5" data-new="2.0.1.MR">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -672,6 +839,8 @@
       <td class="gav">jakarta.inject:jakarta.inject-api:2.0.1</td>
       <td>2.0.1.MR</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.inject" data-artifact="jakarta.inject-api" data-pom="pom.xml" data-property="version.jakarta.inject.jakarta.inject-api" data-old="2.0.1" data-new="2.0.1.MR">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -679,11 +848,14 @@
       <td class="gav">jakarta.interceptor:jakarta.interceptor-api:2.1.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.2.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.interceptor" data-artifact="jakarta.interceptor-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.interceptor.jakarta-interceptor-api" data-old="2.1.0" data-new="2.2.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -691,6 +863,8 @@
       <td class="gav">jakarta.mail:jakarta.mail-api:2.1.3</td>
       <td>2.1.5</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.mail" data-artifact="jakarta.mail-api" data-pom="pom.xml" data-property="version.jakarta.mail-api" data-old="2.1.3" data-new="2.1.5">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -698,11 +872,14 @@
       <td class="gav">jakarta.mvc:jakarta.mvc-api:2.1.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>3.0.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.mvc" data-artifact="jakarta.mvc-api" data-pom="pom.xml" data-property="version.jakarta.mvc.jakarta-mvc-api" data-old="2.1.0" data-new="3.0.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -710,11 +887,14 @@
       <td class="gav">jakarta.mvc:jakarta.mvc-api:2.1.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>3.0.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.mvc" data-artifact="jakarta.mvc-api" data-pom="pom.xml" data-property="version.jakarta.mvc" data-old="2.1.0" data-new="3.0.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -722,11 +902,14 @@
       <td class="gav">jakarta.persistence:jakarta.persistence-api:3.1.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>3.2.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.persistence" data-artifact="jakarta.persistence-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.persistence" data-old="3.1.0" data-new="3.2.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -734,11 +917,14 @@
       <td class="gav">jakarta.security.enterprise:jakarta.security.enterprise-api:3.0.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>4.0.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.security.enterprise" data-artifact="jakarta.security.enterprise-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.security.enterprise" data-old="3.0.0" data-new="4.0.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -746,11 +932,14 @@
       <td class="gav">jakarta.servlet.jsp:jakarta.servlet.jsp-api:3.1.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>4.0.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.servlet.jsp" data-artifact="jakarta.servlet.jsp-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.servlet.jsp.jakarta-servlet-jsp-api" data-old="3.1.1" data-new="4.0.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -758,11 +947,14 @@
       <td class="gav">jakarta.servlet:jakarta.servlet-api:6.0.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>6.1.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.servlet" data-artifact="jakarta.servlet-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.servlet.jakarta-servlet-api" data-old="6.0.0" data-new="6.1.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -770,11 +962,14 @@
       <td class="gav">jakarta.validation:jakarta.validation-api:3.0.2</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>3.1.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.validation" data-artifact="jakarta.validation-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.validation.jakarta-validation-api" data-old="3.0.2" data-new="3.1.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -782,11 +977,14 @@
       <td class="gav">jakarta.websocket:jakarta.websocket-api:2.1.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.2.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.websocket" data-artifact="jakarta.websocket-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.websocket.jakarta-websocket-api" data-old="2.1.1" data-new="2.2.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -794,11 +992,14 @@
       <td class="gav">jakarta.ws.rs:jakarta.ws.rs-api:3.1.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>4.0.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="jakarta.ws.rs" data-artifact="jakarta.ws.rs-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.jakarta.ws.rs.jakarta-ws-rs-api" data-old="3.1.0" data-new="4.0.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -806,11 +1007,14 @@
       <td class="gav">joda-time:joda-time:2.14.4</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.15.2</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="joda-time" data-artifact="joda-time" data-pom="pom.xml" data-property="version.joda-time" data-old="2.14.4" data-new="2.15.2">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -818,11 +1022,14 @@
       <td class="gav">net.bytebuddy:byte-buddy:1.17.8</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.18.17-jdk5</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="net.bytebuddy" data-artifact="byte-buddy" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.bytebuddy" data-old="1.17.8" data-new="1.18.17-jdk5">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -830,6 +1037,8 @@
       <td class="gav">net.bytebuddy:byte-buddy:1.18.14</td>
       <td>1.18.17-jdk5</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="net.bytebuddy" data-artifact="byte-buddy" data-pom="boms/standard-preview-ee/pom.xml" data-property="version.org.bytebuddy" data-old="1.18.14" data-new="1.18.17-jdk5">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -837,11 +1046,14 @@
       <td class="gav">org.apache.artemis:artemis-amqp-protocol:2.57.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.58.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.apache.artemis" data-artifact="artemis-amqp-protocol" data-pom="pom.xml" data-property="version.org.apache.activemq.artemis" data-old="2.57.0" data-new="2.58.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -849,11 +1061,14 @@
       <td class="gav">org.apache.commons:commons-secure-xml:1.0.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.1.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.apache.commons" data-artifact="commons-secure-xml" data-pom="pom.xml" data-property="version.org.apache.commons.secure-xml" data-old="1.0.0" data-new="1.1.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -861,11 +1076,14 @@
       <td class="gav">org.apache.cxf.services.sts:cxf-services-sts-core:4.1.10</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>4.2.5</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.apache.cxf.services.sts" data-artifact="cxf-services-sts-core" data-pom="pom.xml" data-property="version.org.apache.cxf" data-old="4.1.10" data-new="4.2.5">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -873,11 +1091,14 @@
       <td class="gav">org.apache.cxf.xjc-utils:cxf-xjc-runtime:4.1.4</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>4.2.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.apache.cxf.xjc-utils" data-artifact="cxf-xjc-runtime" data-pom="pom.xml" data-property="version.org.apache.cxf.xjcplugins" data-old="4.1.4" data-new="4.2.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -885,6 +1106,8 @@
       <td class="gav">org.apache.directory.server:apacheds-interceptor-kerberos:2.0.0.AM26</td>
       <td>2.0.0.AM27</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.apache.directory.server" data-artifact="apacheds-interceptor-kerberos" data-pom="pom.xml" data-property="version.org.apache.ds" data-old="2.0.0.AM26" data-new="2.0.0.AM27">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -892,11 +1115,15 @@
       <td class="gav">org.apache.groovy:groovy:4.0.33</td>
       <td>4.0.34</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.apache.groovy" data-artifact="groovy" data-pom="pom.xml" data-property="version.org.apache.groovy" data-old="4.0.33" data-new="4.0.34">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>6.0.2</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.apache.groovy" data-artifact="groovy" data-pom="pom.xml" data-property="version.org.apache.groovy" data-old="4.0.33" data-new="6.0.2">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -904,11 +1131,14 @@
       <td class="gav">org.apache.kafka:kafka-clients:4.2.2</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>4.4.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.apache.kafka" data-artifact="kafka-clients" data-pom="pom.xml" data-property="version.org.apache.kafka" data-old="4.2.2" data-new="4.4.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -916,11 +1146,14 @@
       <td class="gav">org.apache.kerby:kerb-server-api-all:2.0.3</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.1.2</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.apache.kerby" data-artifact="kerb-server-api-all" data-pom="testsuite/integration/elytron/pom.xml" data-property="version.org.apache.kerby" data-old="2.0.3" data-new="2.1.2">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -928,16 +1161,21 @@
       <td class="gav">org.apache.lucene:lucene-analysis-common:9.11.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>9.12.3</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.apache.lucene" data-artifact="lucene-analysis-common" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.apache.lucene" data-old="9.11.1" data-new="9.12.3">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>10.6.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.apache.lucene" data-artifact="lucene-analysis-common" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.apache.lucene" data-old="9.11.1" data-new="10.6.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -945,11 +1183,14 @@
       <td class="gav">org.apache.lucene:lucene-analysis-common:9.12.3</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>10.6.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.apache.lucene" data-artifact="lucene-analysis-common" data-pom="boms/standard-preview-ee/pom.xml" data-property="version.org.apache.lucene" data-old="9.12.3" data-new="10.6.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -957,23 +1198,14 @@
       <td class="gav">org.apache.velocity:velocity-engine-core:2.4.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.5</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
-      <td class="gav">org.awaitility:awaitility:4.3.0</td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
-      <td class="gav sub">&#8627; Minor upgrade</td>
-      <td>4.4.1</td>
-      <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.apache.velocity" data-artifact="velocity-engine-core" data-pom="pom.xml" data-property="version.org.apache.velocity" data-old="2.4.1" data-new="2.5">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -981,16 +1213,21 @@
       <td class="gav">org.codehaus.plexus:plexus-utils:3.5.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>3.7.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.codehaus.plexus" data-artifact="plexus-utils" data-pom="pom.xml" data-property="version.org.codehaus.plexus.plexus-utils" data-old="3.5.1" data-new="3.7.0">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>4.3.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.codehaus.plexus" data-artifact="plexus-utils" data-pom="pom.xml" data-property="version.org.codehaus.plexus.plexus-utils" data-old="3.5.1" data-new="4.3.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -998,11 +1235,14 @@
       <td class="gav">org.codehaus.woodstox:stax2-api:4.2.2</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>4.3.2</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.codehaus.woodstox" data-artifact="stax2-api" data-pom="pom.xml" data-property="version.org.codehaus.woodstox.stax2-api" data-old="4.2.2" data-new="4.3.2">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1010,11 +1250,14 @@
       <td class="gav">org.cryptacular:cryptacular:1.2.7</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.3.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.cryptacular" data-artifact="cryptacular" data-pom="pom.xml" data-property="version.org.cryptacular" data-old="1.2.7" data-new="1.3.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1022,11 +1265,14 @@
       <td class="gav">org.dom4j:dom4j:2.1.5</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.2.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.dom4j" data-artifact="dom4j" data-pom="pom.xml" data-property="version.dom4j" data-old="2.1.5" data-new="2.2.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1034,6 +1280,8 @@
       <td class="gav">org.eclipse.angus:angus-mail:2.0.4</td>
       <td>2.0.5</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.eclipse.angus" data-artifact="angus-mail" data-pom="pom.xml" data-property="version.org.eclipse.angus.angus-mail" data-old="2.0.4" data-new="2.0.5">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1041,11 +1289,14 @@
       <td class="gav">org.eclipse.jdt:ecj:3.33.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>3.47.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.eclipse.jdt" data-artifact="ecj" data-pom="pom.xml" data-property="version.org.eclipse.jdt" data-old="3.33.0" data-new="3.47.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1053,11 +1304,15 @@
       <td class="gav">org.eclipse.jetty:jetty-http:11.0.25</td>
       <td>11.0.26</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.eclipse.jetty" data-artifact="jetty-http" data-pom="pom.xml" data-property="version.org.eclipse.jetty" data-old="11.0.25" data-new="11.0.26">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>12.1.16</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.eclipse.jetty" data-artifact="jetty-http" data-pom="pom.xml" data-property="version.org.eclipse.jetty" data-old="11.0.25" data-new="12.1.16">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1065,11 +1320,14 @@
       <td class="gav">org.eclipse.krazo:krazo-core:3.0.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>4.0.5</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.eclipse.krazo" data-artifact="krazo-core" data-pom="pom.xml" data-property="version.org.eclipse.krazo" data-old="3.0.1" data-new="4.0.5">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1077,6 +1335,8 @@
       <td class="gav">org.eclipse.microprofile.health:microprofile-health-api:4.0.1</td>
       <td>4.0.2</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.eclipse.microprofile.health" data-artifact="microprofile-health-api" data-pom="pom.xml" data-property="version.org.eclipse.microprofile.health.api" data-old="4.0.1" data-new="4.0.2">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1084,11 +1344,14 @@
       <td class="gav">org.eclipse.persistence:eclipselink:4.0.10</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>5.0.2</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.eclipse.persistence" data-artifact="eclipselink" data-pom="pom.xml" data-property="version.org.eclipse.persistence.eclipselink" data-old="4.0.10" data-new="5.0.2">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1096,16 +1359,22 @@
       <td class="gav">org.elasticsearch.client:elasticsearch-rest-client-sniffer:8.15.4</td>
       <td>8.15.5</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.elasticsearch.client" data-artifact="elasticsearch-rest-client-sniffer" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.elasticsearch.client.rest-client" data-old="8.15.4" data-new="8.15.5">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>8.19.26</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.elasticsearch.client" data-artifact="elasticsearch-rest-client-sniffer" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.elasticsearch.client.rest-client" data-old="8.15.4" data-new="8.19.26">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>9.6.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.elasticsearch.client" data-artifact="elasticsearch-rest-client-sniffer" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.elasticsearch.client.rest-client" data-old="8.15.4" data-new="9.6.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1113,11 +1382,14 @@
       <td class="gav">org.elasticsearch.client:elasticsearch-rest-client-sniffer:9.4.10</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>9.6.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.elasticsearch.client" data-artifact="elasticsearch-rest-client-sniffer" data-pom="boms/standard-preview-ee/pom.xml" data-property="version.org.elasticsearch.client.rest-client" data-old="9.4.10" data-new="9.6.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1125,11 +1397,14 @@
       <td class="gav">org.glassfish.expressly:expressly:5.0.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>6.0.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.glassfish.expressly" data-artifact="expressly" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.glassfish.expressly" data-old="5.0.0" data-new="6.0.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1137,6 +1412,8 @@
       <td class="gav">org.glassfish.soteria:jakarta.security.enterprise:3.0.3</td>
       <td>3.0.4</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.glassfish.soteria" data-artifact="jakarta.security.enterprise" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.glassfish.soteria" data-old="3.0.3" data-new="3.0.4">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1144,11 +1421,15 @@
       <td class="gav">org.glassfish:jakarta.faces:4.0.22</td>
       <td>4.0.33</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.glassfish" data-artifact="jakarta.faces" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.glassfish.jakarta.faces" data-old="4.0.22" data-new="4.0.33">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>4.1.24</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.glassfish" data-artifact="jakarta.faces" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.glassfish.jakarta.faces" data-old="4.0.22" data-new="4.1.24">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1156,6 +1437,8 @@
       <td class="gav">org.glassfish:jakarta.faces:4.1.21</td>
       <td>4.1.24</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.glassfish" data-artifact="jakarta.faces" data-pom="boms/standard-preview-ee/pom.xml" data-property="version.org.glassfish.jakarta.faces" data-old="4.1.21" data-new="4.1.24">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1163,11 +1446,14 @@
       <td class="gav">org.hamcrest:hamcrest:2.2</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>3.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.hamcrest" data-artifact="hamcrest" data-pom="pom.xml" data-property="version.org.hamcrest" data-old="2.2" data-new="3.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1175,11 +1461,14 @@
       <td class="gav">org.hibernate.models:hibernate-models-jandex:1.1.2</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.3.5</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.hibernate.models" data-artifact="hibernate-models-jandex" data-pom="pom.xml" data-property="version.org.hibernate.models" data-old="1.1.2" data-new="1.3.5">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1187,11 +1476,15 @@
       <td class="gav">org.hibernate.orm:hibernate-core:6.6.54.Final</td>
       <td>6.6.59.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.hibernate.orm" data-artifact="hibernate-core" data-pom="pom.xml" data-property="legacy.version.org.hibernate" data-old="6.6.54.Final" data-new="6.6.59.Final">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>7.4.18.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.hibernate.orm" data-artifact="hibernate-core" data-pom="pom.xml" data-property="legacy.version.org.hibernate" data-old="6.6.54.Final" data-new="7.4.18.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1199,6 +1492,8 @@
       <td class="gav">org.hibernate.orm:hibernate-core:7.4.13.Final</td>
       <td>7.4.18.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.hibernate.orm" data-artifact="hibernate-core" data-pom="pom.xml" data-property="standard.version.org.hibernate" data-old="7.4.13.Final" data-new="7.4.18.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1206,11 +1501,15 @@
       <td class="gav">org.hibernate.search:hibernate-search-backend-elasticsearch:7.2.5.Final</td>
       <td>7.2.6.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.hibernate.search" data-artifact="hibernate-search-backend-elasticsearch" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.hibernate.search" data-old="7.2.5.Final" data-new="7.2.6.Final">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>8.4.2.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.hibernate.search" data-artifact="hibernate-search-backend-elasticsearch" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.hibernate.search" data-old="7.2.5.Final" data-new="8.4.2.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1218,11 +1517,15 @@
       <td class="gav">org.hibernate.validator:hibernate-validator-cdi:8.0.4.Final</td>
       <td>8.0.6.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.hibernate.validator" data-artifact="hibernate-validator-cdi" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.hibernate.validator" data-old="8.0.4.Final" data-new="8.0.6.Final">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>9.2.0.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.hibernate.validator" data-artifact="hibernate-validator-cdi" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.hibernate.validator" data-old="8.0.4.Final" data-new="9.2.0.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1230,11 +1533,15 @@
       <td class="gav">org.hibernate.validator:hibernate-validator-cdi:9.1.5.Final</td>
       <td>9.1.6.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.hibernate.validator" data-artifact="hibernate-validator-cdi" data-pom="boms/standard-preview-ee/pom.xml" data-property="version.org.hibernate.validator" data-old="9.1.5.Final" data-new="9.1.6.Final">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>9.2.0.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.hibernate.validator" data-artifact="hibernate-validator-cdi" data-pom="boms/standard-preview-ee/pom.xml" data-property="version.org.hibernate.validator" data-old="9.1.5.Final" data-new="9.2.0.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1242,11 +1549,14 @@
       <td class="gav">org.htmlunit:htmlunit:4.21.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>5.10.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.htmlunit" data-artifact="htmlunit" data-pom="pom.xml" data-property="version.org.htmlunit.htmlunit" data-old="4.21.0" data-new="5.10.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1254,11 +1564,14 @@
       <td class="gav">org.javassist:javassist:3.29.2-GA</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>3.33.0-GA</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.javassist" data-artifact="javassist" data-pom="pom.xml" data-property="version.org.javassist" data-old="3.29.2-GA" data-new="3.33.0-GA">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1266,11 +1579,14 @@
       <td class="gav">org.jboss.ejb3:jboss-ejb3-ext-api:2.4.0.Final</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.5.0.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.jboss.ejb3" data-artifact="jboss-ejb3-ext-api" data-pom="pom.xml" data-property="version.org.jboss.ejb3.ext-api" data-old="2.4.0.Final" data-new="2.5.0.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1278,6 +1594,8 @@
       <td class="gav">org.jboss.ironjacamar:ironjacamar-common-api:3.1.1.Final</td>
       <td>3.1.2.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.jboss.ironjacamar" data-artifact="ironjacamar-common-api" data-pom="pom.xml" data-property="version.org.jboss.ironjacamar" data-old="3.1.1.Final" data-new="3.1.2.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1285,11 +1603,14 @@
       <td class="gav">org.jboss.narayana.lra:lra-client:1.2.0.Final</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>2.0.1.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.jboss.narayana.lra" data-artifact="lra-client" data-pom="pom.xml" data-property="version.org.jboss.narayana.lra" data-old="1.2.0.Final" data-new="2.0.1.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1297,11 +1618,15 @@
       <td class="gav">org.jboss.resteasy:resteasy-atom-provider:6.2.16.Final</td>
       <td>6.2.21.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.jboss.resteasy" data-artifact="resteasy-atom-provider" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.jboss.resteasy" data-old="6.2.16.Final" data-new="6.2.21.Final">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>7.0.7.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.jboss.resteasy" data-artifact="resteasy-atom-provider" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.jboss.resteasy" data-old="6.2.16.Final" data-new="7.0.7.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1309,11 +1634,14 @@
       <td class="gav">org.jboss.shrinkwrap.resolver:shrinkwrap-resolver-depchain:2.2.7</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>3.3.7</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.jboss.shrinkwrap.resolver" data-artifact="shrinkwrap-resolver-depchain" data-pom="pom.xml" data-property="version.org.jboss.shrinkwrap.resolvers" data-old="2.2.7" data-new="3.3.7">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1321,11 +1649,14 @@
       <td class="gav">org.jboss.weld.module:weld-ejb:5.1.7.Final</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>7.0.1.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.jboss.weld.module" data-artifact="weld-ejb" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.jboss.weld.weld" data-old="5.1.7.Final" data-new="7.0.1.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1333,11 +1664,14 @@
       <td class="gav">org.jboss.weld.module:weld-ejb:6.0.5.Final</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>7.0.1.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.jboss.weld.module" data-artifact="weld-ejb" data-pom="boms/standard-ee/pom.xml" data-property="version.org.jboss.weld.weld" data-old="6.0.5.Final" data-new="7.0.1.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1345,11 +1679,14 @@
       <td class="gav">org.jboss.weld.se:weld-se-core:6.0.5.Final</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>7.0.1.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.jboss.weld.se" data-artifact="weld-se-core" data-pom="pom.xml" data-property="version.org.jboss.weld.se.weld-se-core" data-old="6.0.5.Final" data-new="7.0.1.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1357,11 +1694,14 @@
       <td class="gav">org.jboss.weld:weld-api:5.0.SP3</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>7.0.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.jboss.weld" data-artifact="weld-api" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.jboss.weld.weld-api" data-old="5.0.SP3" data-new="7.0.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1369,11 +1709,14 @@
       <td class="gav">org.jboss.weld:weld-api:6.0.Final</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>7.0.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.jboss.weld" data-artifact="weld-api" data-pom="boms/standard-ee/pom.xml" data-property="version.org.jboss.weld.weld-api" data-old="6.0.Final" data-new="7.0.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1381,11 +1724,14 @@
       <td class="gav">org.jboss:jboss-transaction-spi:8.0.0.Final</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>9.0.0.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.jboss" data-artifact="jboss-transaction-spi" data-pom="pom.xml" data-property="version.org.jboss.jboss-transaction-spi" data-old="8.0.0.Final" data-new="9.0.0.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1393,11 +1739,14 @@
       <td class="gav">org.jgroups.azure:jgroups-azure:2.0.2.Final</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>3.0.0.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.jgroups.azure" data-artifact="jgroups-azure" data-pom="pom.xml" data-property="version.org.jgroups.azure" data-old="2.0.2.Final" data-new="3.0.0.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1405,11 +1754,14 @@
       <td class="gav">org.jsoup:jsoup:1.23.2</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.24.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.jsoup" data-artifact="jsoup" data-pom="pom.xml" data-property="version.jsoup" data-old="1.23.2" data-new="1.24.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1417,11 +1769,14 @@
       <td class="gav">org.keycloak:keycloak-core:26.7.5</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>26.8.4</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.keycloak" data-artifact="keycloak-core" data-pom="pom.xml" data-property="version.org.keycloak" data-old="26.7.5" data-new="26.8.4">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1429,11 +1784,14 @@
       <td class="gav">org.keycloak:keycloak-saml-wildfly-subsystem:18.0.2</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>26.8.4</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.keycloak" data-artifact="keycloak-saml-wildfly-subsystem" data-pom="pom.xml" data-property="version.org.keycloak.keycloak-saml-wildfly-subsystem" data-old="18.0.2" data-new="26.8.4">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1441,16 +1799,21 @@
       <td class="gav">org.mock-server:mockserver-netty:5.6.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>5.15.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.mock-server" data-artifact="mockserver-netty" data-pom="testsuite/integration/elytron/pom.xml" data-property="version.org.mock-server.mockserver-netty" data-old="5.6.1" data-new="5.15.0">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>9.4.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.mock-server" data-artifact="mockserver-netty" data-pom="testsuite/integration/elytron/pom.xml" data-property="version.org.mock-server.mockserver-netty" data-old="5.6.1" data-new="9.4.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1458,16 +1821,21 @@
       <td class="gav">org.mock-server:mockserver:5.6.1</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>5.15.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.mock-server" data-artifact="mockserver" data-pom="testsuite/integration/elytron/pom.xml" data-property="version.org.mock-server.mockserver" data-old="5.6.1" data-new="5.15.0">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>9.4.1</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.mock-server" data-artifact="mockserver" data-pom="testsuite/integration/elytron/pom.xml" data-property="version.org.mock-server.mockserver" data-old="5.6.1" data-new="9.4.1">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1475,11 +1843,14 @@
       <td class="gav">org.testng:testng:7.10.2</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>7.13.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.testng" data-artifact="testng" data-pom="pom.xml" data-property="version.org.testng.mp.rest.client" data-old="7.10.2" data-new="7.13.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1487,11 +1858,14 @@
       <td class="gav">org.testng:testng:7.8.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>7.13.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.testng" data-artifact="testng" data-pom="pom.xml" data-property="version.org.testng" data-old="7.8.0" data-new="7.13.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1499,11 +1873,14 @@
       <td class="gav">org.wildfly.extras.creaper:creaper-commands:2.0.3</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>3.0.0</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.wildfly.extras.creaper" data-artifact="creaper-commands" data-pom="pom.xml" data-property="version.org.wildfly.extras.creaper" data-old="2.0.3" data-new="3.0.0">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1511,11 +1888,14 @@
       <td class="gav">org.wildfly.security.jakarta:jakarta-authentication:3.2.1.Final</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>4.0.0.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.wildfly.security.jakarta" data-artifact="jakarta-authentication" data-pom="boms/legacy-ee/pom.xml" data-property="version.org.wildfly.security.jakarta.elytron-ee" data-old="3.2.1.Final" data-new="4.0.0.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1523,11 +1903,14 @@
       <td class="gav">org.wildfly.security:wildfly-elytron-tests-common:2.4.2.Final</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.9.4.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.wildfly.security" data-artifact="wildfly-elytron-tests-common" data-pom="pom.xml" data-property="version.org.wildfly.security.elytron-tests-common" data-old="2.4.2.Final" data-new="2.9.4.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1535,16 +1918,21 @@
       <td class="gav">org.wildfly:wildfly-naming-client:1.0.17.Final</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>1.1.0.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.wildfly" data-artifact="wildfly-naming-client" data-pom="testsuite/integration/hornetq-client/pom.xml" data-property="test.legacy.version.org.wildfly.naming-client" data-old="1.0.17.Final" data-new="1.1.0.Final">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Very latest</td>
       <td>2.0.1.Final</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.wildfly" data-artifact="wildfly-naming-client" data-pom="testsuite/integration/hornetq-client/pom.xml" data-property="test.legacy.version.org.wildfly.naming-client" data-old="1.0.17.Final" data-new="2.0.1.Final">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1552,11 +1940,14 @@
       <td class="gav">org.wiremock:wiremock:3.10.0</td>
       <td></td>
       <td></td>
+      <td></td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>3.13.3</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="org.wiremock" data-artifact="wiremock" data-pom="pom.xml" data-property="version.org.wiremock" data-old="3.10.0" data-new="3.13.3">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
   <tbody>
@@ -1564,16 +1955,130 @@
       <td class="gav">software.amazon.awssdk:annotations:2.55.14</td>
       <td>2.55.16</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="software.amazon.awssdk" data-artifact="annotations" data-pom="pom.xml" data-property="version.software.amazon.awssdk" data-old="2.55.14" data-new="2.55.16">Copy upgrade script</button>
+</td>
     </tr>
     <tr>
       <td class="gav sub">&#8627; Minor upgrade</td>
       <td>2.61.5</td>
       <td><span class="badge" style="background-color: #a8df65;">Central</span></td>
+      <td><button type="button" class="upgrade-script" data-group="software.amazon.awssdk" data-artifact="annotations" data-pom="pom.xml" data-property="version.software.amazon.awssdk" data-old="2.55.14" data-new="2.61.5">Copy upgrade script</button>
+</td>
     </tr>
   </tbody>
-  <tr><td colspan="3">130 items</td></tr>
+  <tr><td colspan="4">129 items</td></tr>
 </table>
-<p class="muted">Reports generated 2026-12-22 10:57 UTC by <a href="https://github.com/jboss-set/maven-dependency-updater">Maven Dependency Updater</a>.<br>
+<script type="text/plain" id="upgrade-script" data-jira="WFLY" data-scm="https://github.com/wildfly/wildfly.git" data-branch="main">
+
+# Stop at the first failing command; failures of "$(...)" are only detected in assignments, so do not use it in arguments
+set -euo pipefail
+trap 'echo "ERROR: Stopped, command failed: $BASH_COMMAND" >&2' ERR
+fail() { echo "ERROR: $*" >&2; exit 1; }
+escape() { printf '%s' "$1" | sed 's/[.+]/\\&/g'; }
+
+root="$(git rev-parse --show-toplevel 2>/dev/null)" || fail "$PWD is not a git checkout, run this from a checkout of $SCM"
+cd "$root"
+repository="${SCM#https://github.com/}"
+repository="${repository%.git}"
+git remote -v | grep -E "[:/]$repository(\.git)? " >/dev/null || fail "$PWD is not a checkout of $repository"
+changes="$(git status --porcelain --untracked-files=no)"
+[ -z "$changes" ] || fail "$PWD has uncommitted changes"
+fork="$(git remote get-url --push origin | sed -nE 's/.*github\.com[:\/]+([^\/]+\/[^\/]+)$/\1/p' | sed 's/\.git$//')"
+[ -n "$fork" ] && [ "$fork" != "$repository" ] || fail "The origin remote must be your GitHub fork of $repository"
+
+if [ -n "$PROPERTY" ]; then
+  tag="$(escape "$PROPERTY")"
+  range=""
+else
+  # Literal version: only touch the version which follows the artifactId within the same element
+  tag="version"
+  range="/<artifactId>$(escape "$ARTIFACT")<\/artifactId>/,/<\/(version|dependency|plugin|extension|parent)>/"
+fi
+expression="${range}s/(<$tag>[[:space:]]*)$(escape "$OLD")([[:space:]]*<\/$tag>)/\1$NEW\2/"
+
+# Check that the replacement applies to the current branch before creating anything
+git fetch --quiet "$SCM" "$BRANCH"
+base="$(git rev-parse FETCH_HEAD)"
+before="$(git show "$base:$POM")"
+after="$(printf '%s\n' "$before" | sed -E "$expression")"
+[ "$before" != "$after" ] || fail "$GROUP:$ARTIFACT $OLD not found in $POM, it might have been upgraded already"
+
+summary="Upgrade $GROUP:$ARTIFACT from $OLD to $NEW"
+
+# Set JIRA_KEY to use an existing issue
+jira="${JIRA_URL:-https://redhat.atlassian.net}"
+key="${JIRA_KEY:-}"
+if [ -n "$JIRA_PROJECT" ] && [ -z "$key" ]; then
+  [ -f "$HOME/.jira" ] || fail "$HOME/.jira with username= and token= lines is required"
+  property() { sed -nE "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*([^[:space:]]+)[[:space:]]*$/\\1/p" "$HOME/.jira"; }
+  username="$(property username)"
+  token="$(property token)"
+  [ -n "$username" ] && [ -n "$token" ] || fail "username= or token= is missing in $HOME/.jira"
+  # Credentials are passed on stdin to keep them out of the process list
+  request() { printf 'user = "%s:%s"\n' "$username" "$token" | curl --config - --silent --show-error --fail-with-body "$@"; }
+  # The reporter defaults to the authenticated user, but the assignee has to be set
+  response="$(request "$jira/rest/api/2/myself")" || fail "Looking up Jira user failed: $response"
+  account="$(printf '%s' "$response" | sed -nE 's/.*"accountId" *: *"([^"]+)".*/\1/p')"
+  [ -n "$account" ] || fail "Unexpected Jira response: $response"
+  payload="$(printf '{"fields":{"project":{"key":"%s"},"issuetype":{"name":"Component Upgrade"},"summary":"%s","assignee":{"id":"%s"}}}' "$JIRA_PROJECT" "$summary" "$account")"
+  response="$(request --header 'Content-Type: application/json' --data "$payload" "$jira/rest/api/2/issue")" || fail "Creating Jira issue failed: $response"
+  key="$(printf '%s' "$response" | sed -nE 's/.*"key" *: *"([A-Z][A-Z0-9_]*-[0-9]+)".*/\1/p')"
+  [ -n "$key" ] || fail "Unexpected Jira response: $response"
+  echo "Created $jira/browse/$key"
+fi
+
+title="${key:+$key }$summary"
+branch="${key:+${key}_}upgrade-$(printf '%s' "$ARTIFACT" | tr '._' '--')"
+git checkout --quiet --no-track -b "$branch" "$base"
+sed -i.orig -E "$expression" "$POM"
+rm "$POM.orig"
+git commit --quiet --signoff --message "$title" \
+  --message "Generated-by: Upgrade script from https://rhusar.github.io/wildfly-dependency-upgrades/" -- "$POM"
+git --no-pager show
+git push --quiet --set-upstream origin "$branch"
+echo "Pushed branch $branch to $fork"
+
+# Open the prefilled pull request form, the pull request is only created once submitted there
+# The title is passed explicitly as GitHub trims long commit subjects
+encoded="$(printf '%s' "$title" | sed -e 's/+/%2B/g' -e 's/ /%20/g')"
+url="https://github.com/$repository/compare/$BRANCH...${fork%%/*}:${fork#*/}:$branch?expand=1&title=$encoded${key:+&body=Resolves%0A$jira/browse/$key}"
+echo "Open a pull request: $url"
+opener="$(command -v open || command -v xdg-open || true)"
+[ -z "$opener" ] || "$opener" "$url" </dev/null || true
+
+</script>
+<script>
+
+document.addEventListener("click", async event => {
+  const button = event.target.closest("button.upgrade-script");
+  if (!button) return;
+  const script = document.getElementById("upgrade-script");
+  const variables = {
+    JIRA_PROJECT: script.dataset.jira,
+    SCM: script.dataset.scm,
+    BRANCH: script.dataset.branch,
+    GROUP: button.dataset.group,
+    ARTIFACT: button.dataset.artifact,
+    POM: button.dataset.pom,
+    PROPERTY: button.dataset.property,
+    OLD: button.dataset.old,
+    NEW: button.dataset.new
+  };
+  const assignments = Object.entries(variables).map(([name, value]) => `${name}='${value}'`).join(" ");
+  const label = button.textContent;
+  button.disabled = true;
+  try {
+    await navigator.clipboard.writeText(`${assignments} bash <<'UPGRADE'\n${script.textContent.trim()}\nUPGRADE\n`);
+    button.textContent = "Copied!";
+  } catch (e) {
+    console.error(e);
+    button.textContent = "Copy failed";
+  }
+  setTimeout(() => { button.textContent = label; button.disabled = false; }, 1500);
+});
+
+</script>
+<p class="muted">Reports generated 2026-12-22 15:26 UTC by <a href="https://github.com/jboss-set/maven-dependency-updater">Maven Dependency Updater</a>.<br>
 Website source code and configuration are at <a href="https://github.com/rhusar/wildfly-dependency-upgrades">rhusar/wildfly-dependency-upgrades</a>.<br>
 Brought to you by <a href="https://github.com/rhusar"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg> rhusar</a>.</p>
 </body>
